@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Portaal Instructie Zone Brugge</title>
+	<title>Portaal instructie zone Brugge</title>
 	<link rel="icon" type="image/x-icon" href="img/b.png">
 
 	<style>
@@ -196,7 +196,7 @@
 <header class="topbar">
 	<div class="brand">
 		<img src="img/logo%20b.png" alt="NMBS">
-		<h1>Portaal Instructie Zone Brugge</h1>
+		<h1>Portaal instructie zone Brugge</h1>
 	</div>
 
 	<div class="dropdown">
@@ -366,7 +366,7 @@
 
 <footer>
 	<p style="margin:0 0 10px">Opmerkingen of toevoegingen?</p>
-	<a class="knop mailknop" href="https://outlook.office.com/mail/deeplink/compose?to=niek.cherlet%40belgiantrain.be&amp;subject=Portaal%20Instructie%20Zone%20Brugge%20-%20opmerking%20of%20toevoeging&amp;body=Hallo%20Niek%2C%0A%0AMijn%20opmerking%20of%20toevoeging%20voor%20het%20portaal%3A%0A%0A" target="_blank" rel="noopener" title="Nieuwe mail in Outlook naar niek.cherlet@belgiantrain.be"><span>&#9993; Stuur een email</span><small>niek.cherlet@belgiantrain.be</small></a>
+	<a class="knop mailknop" id="mailKnop" href="mailto:niek.cherlet@belgiantrain.be?subject=Portaal%20instructie%20zone%20Brugge%20-%20opmerking%20of%20toevoeging&amp;body=Hallo%20Niek%2C%0D%0A%0D%0AMijn%20opmerking%20of%20toevoeging%20voor%20het%20portaal%3A%0D%0A%0D%0A" data-web="https://outlook.office.com/mail/deeplink/compose?to=niek.cherlet%40belgiantrain.be&amp;subject=Portaal%20instructie%20zone%20Brugge%20-%20opmerking%20of%20toevoeging&amp;body=Hallo%20Niek%2C%0A%0AMijn%20opmerking%20of%20toevoeging%20voor%20het%20portaal%3A%0A%0A" title="Nieuwe mail naar niek.cherlet@belgiantrain.be"><span>&#9993; Stuur een email</span><small>niek.cherlet@belgiantrain.be</small></a>
 </footer>
 
 <script>
@@ -399,6 +399,22 @@
 		dlg.querySelector('.sluit').addEventListener('click', dicht);
 		dlg.addEventListener('click', function (e) { if (e.target === dlg) dicht(); });   // klik naast het venster
 		dlg.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setTimeout(dicht, 50); }); });
+	});
+
+	/* ---------- Mailknop: Outlook-app, met Outlook web als reserve ---------- */
+	var mail = document.getElementById('mailKnop');
+	if (mail) mail.addEventListener('click', function () {
+		// mailto opent de standaard mailapp (Outlook). Verlaat de pagina binnen 2,5 s de focus niet,
+		// dan is er geen mailapp gestart en openen we Outlook op het web.
+		var gestart = false;
+		function weg() { gestart = true; }
+		window.addEventListener('blur', weg, { once: true });
+		document.addEventListener('visibilitychange', weg, { once: true });
+		setTimeout(function () {
+			window.removeEventListener('blur', weg);
+			document.removeEventListener('visibilitychange', weg);
+			if (!gestart && document.hasFocus()) window.open(mail.getAttribute('data-web'), '_blank');
+		}, 2500);
 	});
 
 	/* ---------- Zoeken ---------- */
