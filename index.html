@@ -24,7 +24,7 @@
 			min-height: 100vh;
 			background:
 				linear-gradient(rgba(0, 20, 45, 0.20), rgba(0, 20, 45, 0.45)),
-				url('img/1803_Bruges.jpg') 65% center / cover no-repeat fixed;
+				url('img/M7_aan_perron.jpg') 60% center / cover no-repeat fixed;
 			background-color: var(--blauw-donker);
 		}
 
@@ -161,6 +161,12 @@
 			font-size: 24px; line-height: 1; color: #fff; background: none; border: 0; border-radius: 6px; cursor: pointer;
 		}
 		.popup .sluit:hover { background: rgba(255,255,255,.15); }
+
+		.popup .stappen { margin: 0 0 14px; padding-left: 20px; line-height: 1.5; }
+		.popup .padveld {
+			width: 100%; padding: 8px 10px; font: 12px/1.4 Consolas, monospace; color: var(--tekst);
+			background: #fff; border: 0; border-radius: 6px;
+		}
 
 		/* Sneeuwvlokken mogen nooit klikken blokkeren */
 		.snowflake { pointer-events: none; }
@@ -339,8 +345,8 @@
 	<section class="blok">
 		<h2>e-Learnings</h2>
 		<div class="tegels">
-			<a class="tegel" href="file://belgianrail.be/fileserver/B-TO/B-TO.2_BIB/Documentation%20-%20Documentatie/test/MESA26B_e-Learning/story.html" target="_blank" title="MESA 26B e-learning"><span class="ico"><img src="img/mesa.png" alt="" loading="lazy"></span><span>MESA 26B</span></a>
-			<a class="tegel" href="file://belgianrail.be/fileserver/B-TO/B-TO.2_BIB/Documentation%20-%20Documentatie/test/eLearning%20GPRi%20lnstructeurs%20-%20V3/story.html" target="_blank" title="e-learning GPRi instructeurs"><span class="ico vol"><img src="img/gpri.png" alt="" loading="lazy"></span><span>GPRi</span></a>
+			<a class="tegel" href="file://belgianrail.be/fileserver/B-TO/B-TO.2_BIB/Documentation%20-%20Documentatie/test/MESA26B_e-Learning/story.html" data-pad="\\belgianrail.be\fileserver\B-TO\B-TO.2_BIB\Documentation - Documentatie\test\MESA26B_e-Learning\story.html" target="_blank" title="MESA 26B e-learning"><span class="ico"><img src="img/mesa.png" alt="" loading="lazy"></span><span>MESA 26B</span></a>
+			<a class="tegel" href="file://belgianrail.be/fileserver/B-TO/B-TO.2_BIB/Documentation%20-%20Documentatie/test/eLearning%20GPRi%20lnstructeurs%20-%20V3/story.html" data-pad="\\belgianrail.be\fileserver\B-TO\B-TO.2_BIB\Documentation - Documentatie\test\eLearning GPRi lnstructeurs - V3\story.html" target="_blank" title="e-learning GPRi instructeurs"><span class="ico vol"><img src="img/gpri.png" alt="" loading="lazy"></span><span>GPRi</span></a>
 			<a class="tegel" href="https://belgianrail.sharepoint.com/sites/InstructieTCTKustBrugge/Documents%20partages/General/17.ADMINISTRATIE/HLT%20NL%20(V13-12-2026).pdf" target="_blank" title="HLT Compilé"><span class="ico vol"><img src="img/hlt.png" alt="" loading="lazy"></span><span>HLT Compilé</span></a>
 			<a class="tegel" href="https://belgianrail.sharepoint.com/sites/InstructieTCTKustBrugge/Documents%20partages/General/17.ADMINISTRATIE/HLT_VI_-_Voorschriften_betreffende_de_remming_van_de_treinen.pdf" target="_blank" title="HLT VI - Voorschriften betreffende de remming van de treinen" data-k="remming"><span class="ico"><img src="img/hltvi.png" alt="" loading="lazy"></span><span>HLT VI</span></a>
 		</div>
@@ -364,6 +370,20 @@
 	</div>
 </dialog>
 
+<!-- ===================== Netwerkschijf-venster ===================== -->
+<dialog id="padDialog" class="popup">
+	<button class="sluit" aria-label="Sluiten">&times;</button>
+	<h3 id="padTitel">Openen vanaf de netwerkschijf</h3>
+	<p class="sub">Browsers mogen bestanden op de netwerkschijf niet rechtstreeks openen vanuit een website. Zo open je het wel:</p>
+	<ol class="stappen">
+		<li id="padStatus">Het pad is gekopieerd.</li>
+		<li>Open de Verkenner met <b>Windows-toets + E</b>.</li>
+		<li>Klik in de adresbalk, plak met <b>Ctrl + V</b> en druk op <b>Enter</b>.</li>
+	</ol>
+	<input id="padVeld" class="padveld" readonly>
+	<p class="sub" style="margin:10px 0 0">Werkt enkel op een NMBS-pc in het bedrijfsnetwerk.</p>
+</dialog>
+
 <footer>
 	<p style="margin:0 0 10px">Opmerkingen of toevoegingen?</p>
 	<a class="knop mailknop" id="mailKnop" href="mailto:niek.cherlet@belgiantrain.be?subject=Portaal%20instructie%20zone%20Brugge%20-%20opmerking%20of%20toevoeging&amp;body=Hallo%20Niek%2C%0D%0A%0D%0AMijn%20opmerking%20of%20toevoeging%20voor%20het%20portaal%3A%0D%0A%0D%0A" data-web="https://outlook.office.com/mail/deeplink/compose?to=niek.cherlet%40belgiantrain.be&amp;subject=Portaal%20instructie%20zone%20Brugge%20-%20opmerking%20of%20toevoeging&amp;body=Hallo%20Niek%2C%0A%0AMijn%20opmerking%20of%20toevoeging%20voor%20het%20portaal%3A%0A%0A" title="Nieuwe mail naar niek.cherlet@belgiantrain.be"><span>&#9993; Stuur een email</span><small>niek.cherlet@belgiantrain.be</small></a>
@@ -384,6 +404,26 @@
 	});
 	document.addEventListener('click', function (e) {
 		if (!menu.contains(e.target)) menuZetten(false);
+	});
+
+	/* ---------- Tegels naar de netwerkschijf: pad kopiëren i.p.v. file:// openen ---------- */
+	var padDlg = document.getElementById('padDialog');
+	document.querySelectorAll('.tegel[data-pad]').forEach(function (t) {
+		t.addEventListener('click', function (e) {
+			e.preventDefault();                      // browsers blokkeren file://-links vanuit een website
+			var pad = t.getAttribute('data-pad');
+			var veld = document.getElementById('padVeld');
+			var status = document.getElementById('padStatus');
+			document.getElementById('padTitel').textContent = t.textContent.trim() + ' openen';
+			veld.value = pad;
+			status.textContent = 'Het pad is gekopieerd.';
+			function handmatig() { status.textContent = 'Kopieer het pad hieronder (het is al geselecteerd: Ctrl + C).'; veld.focus(); veld.select(); }
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard.writeText(pad).catch(handmatig);
+			} else { handmatig(); }
+			if (padDlg.showModal) padDlg.showModal(); else padDlg.setAttribute('open', '');
+			veld.select();
+		});
 	});
 
 	/* ---------- Tegels die een keuzevenster openen ---------- */
